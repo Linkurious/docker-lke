@@ -212,6 +212,16 @@ affinity: {}
 #    name: custom-tools
 #    subPath: helm
 
+## Additional sidecar containers running alongside the main container.
+## sidecars values are processed through the Helm `tpl` function, like initContainers above.
+#  sidecars:
+#  - name: log-shipper
+#    image: busybox:1.36
+#    command: [sh, -c, "tail -F /data/logs/linkurious.log"]
+#    volumeMounts:
+#      - mountPath: /data
+#        name: lke-data
+
 # -- Manage LKE configmap (Declarative Setup)
 ## Ref: https://doc.linkurio.us/admin-manual/latest/configure/#variable-expansion
 configOverlayEnabled: true
